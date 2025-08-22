@@ -45,3 +45,12 @@ result_countries = gender_stats[gender_stats['women_count'] > gender_stats['men_
 result_countries.to_csv('results/5.csv')
 
 # 6 task
+all_card_types = data['Card Type'].unique()
+country_card_types = data.groupby('Geography')['Card Type'].unique()
+countries_with_missing_cards = [
+    country for country, cards in country_card_types.items()
+    if len(cards) < len(all_card_types)
+]
+with open('results/6.csv', 'w') as f:
+    for c in countries_with_missing_cards:
+        f.write(f'{c}\n')
